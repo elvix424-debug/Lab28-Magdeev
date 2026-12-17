@@ -35,6 +35,13 @@ PrintSearchResult("Линейный поиск в исходном массив�
 PrintSearchResult("Линейный поиск в отсортированном массиве", sortedLinearIndex);
 PrintSearchResult("Двоичный поиск в отсортированном массиве", binaryIndex);
 
+// Самостоятельное задание: сортировка по убыванию
+
+int[] descendingSorted = CopyArray(numbers);
+BubbleSortDescending(descendingSorted);
+
+Console.WriteLine();
+Console.WriteLine($"Сортировка по убыванию: [{string.Join(" ", descendingSorted)}]");
 
 // МЕТОДЫ 
 
@@ -166,3 +173,29 @@ void PrintSearchResult(string title, int index)
     }
 }
 
+// Самостоятельное задание №1
+
+void BubbleSortDescending(int[] numbers)
+{
+    for (int pass = 0; pass < numbers.Length - 1; pass++)
+    {
+        bool swapped = false;
+
+        for (int i = 0; i < numbers.Length - 1 - pass; i++)
+        {
+            if (numbers[i] < numbers[i + 1])
+            {
+                int temp = numbers[i];
+                numbers[i] = numbers[i + 1];
+                numbers[i + 1] = temp;
+
+                swapped = true;
+            }
+        }
+
+        if (!swapped)
+        {
+            break;
+        }
+    }
+}
